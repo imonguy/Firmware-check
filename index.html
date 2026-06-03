@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8"><title>Samsung FOTA Check</title>
+    <style>
+        body { background: #09090b; color: white; display: flex; justify-content: center; padding-top: 50px; font-family: sans-serif; }
+        .card { background: #18181b; padding: 20px; border-radius: 12px; width: 320px; }
+        input, button { width: 100%; margin: 5px 0; padding: 10px; border-radius: 6px; border: none; }
+        button { background: #3b82f6; color: white; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Samsung FOTA</h2>
+        <input id="m" placeholder="Model (VD: SM-S928B)">
+        <input id="c" placeholder="CSC (VD: XXV)">
+        <button onclick="check()">KIỂM TRA NGAY</button>
+        <div id="res" style="margin-top:15px; color:#10b981;"></div>
+    </div>
+    <script>
+        async function check() {
+            const m = document.getElementById('m').value, c = document.getElementById('c').value;
+            const res = document.getElementById('res');
+            res.innerText = "Đang kết nối FUS 4.0...";
+            const d = await (await fetch(`/api/check?model=${m}&csc=${c}`)).json();
+            res.innerText = d.version || d.error;
+        }
+    </script>
+</body>
+</html>
+
